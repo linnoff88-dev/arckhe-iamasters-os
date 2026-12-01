@@ -269,6 +269,6 @@ Para casos em que sim:
 
 ## Suporte e comunidade
 
-- Issues: https://github.com/iamasters-academy/iamasters-os/issues
+- Issues: https://github.com/iamasters-academy/arckhe-iamasters-os/issues
 - Sinapsis upstream: https://github.com/Luispitik/sinapsis
 - Schema doc do install gate: [`docs/install-state-schema.md`](docs/install-state-schema.md)

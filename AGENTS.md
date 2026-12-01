@@ -25,7 +25,7 @@ Antes de tocar em nada, confirma com o utilizador em português (sempre portugu�
 ```
 Vou instalar o iAmasters OS no teu sistema. O processo:
 
-1. Clonar o repo em ~/iamasters-os/ (~5 segundos)
+1. Clonar o repo em ~/arckhe-iamasters-os/ (~5 segundos)
 2. Executar o instalador (~30 segundos)
 3. Lançar o onboarding wizard (~10 minutos contigo)
 4. Gerar-te o teu primeiro entregável (~5 minutos)
@@ -48,7 +48,7 @@ cd ~/iamasters-os
 ```
 
 Se a pasta já existir, pergunta ao utilizador:
-- "Já tens `~/iamasters-os/`. Atualizo (`git pull`), reinicio limpo (backup + clone fresh) ou uso o que está?"
+- "Já tens `~/arckhe-iamasters-os/`. Atualizo (`git pull`), reinicio limpo (backup + clone fresh) ou uso o que está?"
 
 #### Passo 3 · Install
 
@@ -102,7 +102,7 @@ O que queres fazer agora?
 - **Idioma**: português sempre, sem exceções
 - **Tom**: direto, caloroso, sem rodeios. NêO uses emojis em excesso (1-2 por mensagem máximo)
 - **Permissões**: o utilizador provavelmente abrirá o Claude Desktop com "omitir permissões" ativado na primeira tentativa — aproveita mas NêO executes ações destrutivas (rm -rf, git reset --hard, etc.) sem confirmar
-- **Se o utilizador nêo for o Angel**: SEMPRE perguntar antes de tocar em ficheiros fora de `~/iamasters-os/`. O Sinapsis vive em `~/.claude/` — só o `install.sh` lhe toca
+- **Se o utilizador nêo for o Angel**: SEMPRE perguntar antes de tocar em ficheiros fora de `~/arckhe-iamasters-os/`. O Sinapsis vive em `~/.claude/` — só o `install.sh` lhe toca
 - **Se algo falhar**: para imediatamente, executa `/doctor`, reporta em português. Nunca sigas para o passo seguinte com erro em aberto
 
 ---
@@ -176,4 +176,4 @@ vendor/sinapsis/                                ← Sinapsis vendorizado, nêo t
 
 ## Para suporte cross-tool mais profundo
 
-Abre uma issue em https://github.com/iamasters-academy/iamasters-os/issues
+Abre uma issue em https://github.com/iamasters-academy/arckhe-iamasters-os/issues

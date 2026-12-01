@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/iamasters-academy/iamasters-os/releases"><img src="https://img.shields.io/badge/version-v0.6.0-orange.svg" alt="Version"></a>
+  <a href="https://github.com/iamasters-academy/arckhe-iamasters-os/releases"><img src="https://img.shields.io/badge/version-v0.6.0-orange.svg" alt="Version"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License"></a>
   <a href="vendor/sinapsis/"><img src="https://img.shields.io/badge/engine-Sinapsis%20v4.5-purple.svg" alt="Powered by Sinapsis"></a>
   <a href="https://angelaparicio.com"><img src="https://img.shields.io/badge/maintained%20by-Angel%20Aparicio-ff8c42.svg" alt="Maintained by Angel Aparicio"></a>
@@ -177,7 +177,7 @@ Queres mais? Ver [`docs/skills-recommended.md`](docs/skills-recommended.md) ê¢
 ## Estrutura do repo
 
 ```
-iamasters-os/
+arckhe-iamasters-os/
 ê¢âÅê¢ââ¬ê¢ââ¬ .claude/
 ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ settings.json           # Hooks Sinapsis + permissêÂµes seguras por defeito
 ê¢ââ   ê¢âÅê¢ââ¬ê¢ââ¬ commands/               # Slash commands do OS
@@ -311,6 +311,6 @@ Componente vendorizado Sinapsis v4.5 conserva a sua licenêÂ§a "Source Avail
 ---
 
 <div align="center">
-  <img src="capa/logo.svg" alt="Arckhé AI" height="32" />
-  <p><strong>Arckhé AI</strong></p>
+  <img src="capa/logo.svg" alt="ARCKHÉ AI" height="32" />
+  <p><strong>ARCKHÉ AI</strong></p>
 </div>
