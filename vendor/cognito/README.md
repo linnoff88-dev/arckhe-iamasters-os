@@ -121,7 +121,7 @@ Demo con datos ficticios:
 python3 dashboard/api/seed_demo.py    # genera 35 sesiones sintéticas
 ```
 
-Detalles en [dashboard/README.md](dashboard/README.md).
+Detalles en [https://linnoff88-dev.github.io/arckhe-iamasters-os/](https://linnoff88-dev.github.io/arckhe-iamasters-os/).
 
 ---
 

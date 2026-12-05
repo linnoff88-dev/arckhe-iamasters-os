@@ -1,357 +1,73 @@
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Showcase — Sequência boas-vindas · Marta Sánchez</title>
-<style>
-  :root {
-    --bg: #FAFAF8;
-    --surface: #FFFFFF;
-    --ink: #1A202C;
-    --body: #4A5568;
-    --muted: #718096;
-    --accent: #FF8C42;
-    --accent-soft: #FFF5EB;
-    --border: #E2E8F0;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 32px 16px 80px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
-    background: var(--bg); color: var(--ink);
-    line-height: 1.55;
-  }
-  .wrap { max-width: 720px; margin: 0 auto; }
-  .badge {
-    background: var(--accent-soft); color: #C2410C;
-    border: 1px solid #FFE0BF;
-    padding: 6px 12px; border-radius: 6px;
-    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
-    display: inline-block;
-  }
-  h1 { font-size: 28px; font-weight: 800; margin: 14px 0 6px; }
-  .lead { color: var(--body); font-size: 15px; max-width: 600px; }
-  .meta {
-    margin-top: 16px;
-    display: flex; gap: 18px; flex-wrap: wrap;
-    font-size: 13px; color: var(--muted);
-  }
-  .meta b { color: var(--ink); }
-  .timeline { position: relative; margin: 40px 0; padding-left: 0; }
-  details {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    margin-bottom: 14px;
-    box-shadow: 0 1px 0 rgba(0,0,0,0.02);
-    overflow: hidden;
-  }
-  details[open] { box-shadow: 0 2px 12px rgba(0,0,0,0.06); }
-  summary {
-    list-style: none;
-    cursor: pointer;
-    padding: 18px 22px;
-    display: flex; align-items: center; gap: 16px;
-  }
-  summary::-webkit-details-marker { display: none; }
-  .day {
-    width: 44px; height: 44px;
-    background: var(--accent); color: white;
-    border-radius: 10px;
-    display: flex; align-items: center; justify-content: center;
-    font-weight: 700; font-size: 13px;
-    flex-shrink: 0; flex-direction: column;
-    line-height: 1;
-  }
-  .day small { font-size: 9px; font-weight: 500; opacity: 0.85; margin-top: 2px; }
-  .summary-text { flex: 1; }
-  .subject { font-weight: 700; font-size: 15px; color: var(--ink); }
-  .preview-text { color: var(--muted); font-size: 13px; margin-top: 2px; }
-  .arrow { color: var(--muted); font-size: 18px; margin-left: auto; transition: transform 0.2s; }
-  details[open] .arrow { transform: rotate(180deg); }
-  .body {
-    padding: 0 22px 22px;
-    border-top: 1px solid var(--border);
-    margin-top: 0;
-  }
-  .meta-row {
-    padding: 14px 0;
-    display: flex; gap: 24px; flex-wrap: wrap;
-    border-bottom: 1px solid var(--border);
-    margin-bottom: 18px;
-    font-size: 13px; color: var(--body);
-  }
-  .meta-row b { color: var(--ink); }
-  .email {
-    background: #FBFBF9;
-    border-left: 3px solid var(--accent);
-    padding: 18px 22px;
-    border-radius: 6px;
-    font-size: 14px; color: var(--ink);
-    white-space: pre-wrap;
-    line-height: 1.65;
-  }
-  .signature { margin-top: 18px; font-size: 13px; color: var(--muted); font-style: italic; }
-  .cta {
-    display: inline-block;
-    background: var(--accent); color: white;
-    padding: 8px 16px; border-radius: 6px;
-    font-size: 13px; font-weight: 600;
-    margin-top: 8px;
-  }
-  .note {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px 22px;
-    margin-top: 30px;
-    font-size: 13px; color: var(--body);
-  }
-  .note b { color: var(--ink); }
-
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body>
-<div class="wrap">
-  <span class="badge">Showcase 02 · Sequência email</span>
-  <h1>Sequência de boas-vindas — Marta Sánchez</h1>
-  <p class="lead">5 emails para novos subscritores que descarregam o guia "Como identificar 3 processos automatizáveis na tua PME". Tom próximo, autoridade subtil, uma única CTA por email.</p>
-
-  <div class="meta">
-    <span><b>Audiência:</b> Diretores de PME (50-200 colaboradores, setores tradicionais)</span>
-    <span><b>Objetivo:</b> de descarga → chamada de diagnóstico</span>
-    <span><b>Cadência:</b> 5 emails em 12 dias</span>
-  </div>
-
-  <div class="timeline">
-
-    <details open>
-      <summary>
-        <div class="day">D+0<small>HOJE</small></div>
-        <div class="summary-text">
-          <div class="subject">O teu guia está dentro (e uma história rápida)</div>
-          <div class="preview-text">Olá Javier, obrigada por descarregares o guia. Antes de o abrires, conto-te porque o escrevi…</div>
-        </div>
-        <span class="arrow">▾</span>
-      </summary>
-      <div class="body">
-        <div class="meta-row">
-          <span><b>Quando:</b> Imediato após descarga</span>
-          <span><b>Objetivo:</b> Entrega + ligaçêo emocional</span>
-          <span><b>CTA:</b> Abrir o guia</span>
-        </div>
-        <div class="email">Olá {{nome}},
-
-Aqui vai o teu guia: [Descarregar PDF]
-
-Antes de o abrires, conto-te porque o escrevi.
-
-No ano passado um cliente ligou-me numa terça às 7 da manhê. Pânico. A equipa dele passou a segunda até às 11 da noite a conferir guias de transporte à mêo porque alguém tinha mudado o formato do Excel.
-
-Eu disse-lhe: "Isto nêo é um problema de IA. É que há 6 anos que fazes à mêo o que um script podia fazer em 3 segundos."
-
-Essa conversa transformou-se neste guia. Se algum dos 3 processos que listo te soa à tua terça às 7 da manhê, vais saber por onde começar.
-
-Lê com calma. Em 2 dias escrevo-te com um caso concreto.
-
-Marta
-
-PS: se depois de o leres ficares com perguntas, responde a este email. Sou eu que leio, nêo é um bot.</div>
-        <a class="cta">Descarregar o guia →</a>
-      </div>
-    </details>
-
-    <details>
-      <summary>
-        <div class="day">D+2</div>
-        <div class="summary-text">
-          <div class="subject">O caso do Javier (transporte, 80 colaboradores)</div>
-          <div class="preview-text">Prometi-te um caso concreto. Aqui o tens — o antes/depois que fizemos…</div>
-        </div>
-        <span class="arrow">▾</span>
-      </summary>
-      <div class="body">
-        <div class="meta-row">
-          <span><b>Quando:</b> +48h</span>
-          <span><b>Objetivo:</b> Prova social via caso real</span>
-          <span><b>CTA:</b> Ler o caso completo</span>
-        </div>
-        <div class="email">Olá {{nome}},
-
-Como te disse, hoje um caso.
-
-O Javier dirige a Logística do Norte (transporte, 80 colaboradores, Aragêo). Antes de começar comigo:
-
-– Os camionistas ligavam-lhe às 11 da noite por guias mal digitalizadas
-– A administrativa passava 4 horas/dia a meter dados à mêo
-– Cada incidência demorava 36 horas a fechar
-
-Depois de 6 semanas de trabalho:
-
-– O camionista fotografa a guia com o telemóvel → processada em 8 segundos
-– A administrativa só revê as que o sistema marca como duvidosas (12% do total)
-– As incidências fecham sozinhas em menos de 2 horas
-
-Custo: o que o Javier pagava em uma hora extra ao mês.
-
-Deixo-te o caso completo, com números: [Ler o caso]
-
-Se o teu negócio tem um processo parecido — guias de transporte, ordens de serviço, encomendas manuais, faturas — isto vai-te soar.
-
-Marta
-
-PS: na segunda envio-te algo diferente: 3 sinais para saberes se o TEU processo é candidato a automatizar.</div>
-        <a class="cta">Ver o caso completo →</a>
-      </div>
-    </details>
-
-    <details>
-      <summary>
-        <div class="day">D+5</div>
-        <div class="summary-text">
-          <div class="subject">3 sinais de que o teu processo é automatizável</div>
-          <div class="preview-text">O erro que vejo em 80% das PMEs: tentam automatizar o que nêo toca…</div>
-        </div>
-        <span class="arrow">▾</span>
-      </summary>
-      <div class="body">
-        <div class="meta-row">
-          <span><b>Quando:</b> Dia 5 (segunda)</span>
-          <span><b>Objetivo:</b> Valor educativo + autoridade</span>
-          <span><b>CTA:</b> Responder com o teu processo</span>
-        </div>
-        <div class="email">{{nome}},
-
-O erro que vejo em 80% das PMEs quando me ligam para "implementar IA":
-
-Querem automatizar o que lhes apetece automatizar, nêo o que toca automatizar.
-
-Toca quando um processo cumpre os 3:
-
-1. Repete-lo mais de 10 vezes por dia
-2. Tem regras claras (se passa X, faz-se Y)
-3. Quando falha, alguém perde tempo ou dorme mal
-
-Se te falta um dos três, automatizá-lo é deitar gasolina no fogo.
-
-Se cumpre, poupas horas a partir da semana 2.
-
-Tens um processo assim? Responde-me a este email com duas linhas a descrevê-lo. Digo-te se é candidato.
-
-Marta
-
-PS: nêo te vou vender nada nessa resposta. O prometido.</div>
-      </div>
-    </details>
-
-    <details>
-      <summary>
-        <div class="day">D+8</div>
-        <div class="summary-text">
-          <div class="subject">Porque a maioria dos projetos de IA fracassa</div>
-          <div class="preview-text">E nêo é pela tecnologia — poupo-te 6 meses de erros alheios…</div>
-        </div>
-        <span class="arrow">▾</span>
-      </summary>
-      <div class="body">
-        <div class="meta-row">
-          <span><b>Quando:</b> Dia 8</span>
-          <span><b>Objetivo:</b> Diferenciaçêo face a concorrência técnica</span>
-          <span><b>CTA:</b> Calendly chamada diagnóstico</span>
-        </div>
-        <div class="email">{{nome}},
-
-Uma verdade incómoda sobre projetos de IA em PME:
-
-70% nêo fracassa pela tecnologia. Fracassa porque ninguém perguntou à pessoa que ia usá-lo se o ia usar.
-
-Quando entro numa empresa, a minha primeira reuniêo NêO é com o diretor.
-
-É com a pessoa que vai ter de abrir a app, tirar a foto, rever o dado. Se essa pessoa nêo percebe o que se passa ou nêo lhe torna a vida mais fácil, o projeto está morto antes de começar.
-
-Soa óbvio. Nêo é. A maioria das consultoras de IA começa por cima e aterra em agosto, quando já nêo há tempo de mudar.
-
-Se queres um diagnóstico grátis (30 min, falamos do processo, digo-te se vale a pena), marca aqui:
-
-[Marcar 30 min]
-
-Se ainda nêo te encaixa, sem problema. Sexta chega-te o último email da série.
-
-Marta</div>
-        <a class="cta">Marcar diagnóstico (grátis) →</a>
-      </div>
-    </details>
-
-    <details>
-      <summary>
-        <div class="day">D+12</div>
-        <div class="summary-text">
-          <div class="subject">Última: continuamos em contacto?</div>
-          <div class="preview-text">Se chegaste até aqui, obrigada. E duas opções para o que vem…</div>
-        </div>
-        <span class="arrow">▾</span>
-      </summary>
-      <div class="body">
-        <div class="meta-row">
-          <span><b>Quando:</b> Dia 12</span>
-          <span><b>Objetivo:</b> Segmentaçêo final</span>
-          <span><b>CTA:</b> Subscrever a newsletter mensal</span>
-        </div>
-        <div class="email">{{nome}},
-
-Se leste os 4 emails anteriores: obrigada. A sério.
-
-Fecho a série com duas opções:
-
-A) Se gostaste e queres continuar a ler-me: cada última sexta do mês envio-te um email com 1 caso real de automaçêo em PME (sem promo, sem gritos). [Inscrever-me]
-
-B) Se isto nêo era para ti: sem problema, nêo te volto a escrever. Podes cancelar aqui: [Cancelar].
-
-E se em algum momento dos próximos meses tiveres aquela reuniêo em que alguém diz "Isto devíamos automatizar", lembra-te de mim.
-
-Estou a uma resposta de email.
-
-Marta
-
-PS: se escolheste (A), vemo-nos na última sexta do mês. Se nêo, boa sorte. A sério.</div>
-        <a class="cta">Inscrever-me na newsletter →</a>
-      </div>
-    </details>
-
-  </div>
-
-  <div class="note">
-    <b>Como foi gerado.</b> Brief: "sequência de boas-vindas para guia sobre automaçêo em PMEs, registo próximo (C), uma única CTA por email". A skill <code>marketing-email-sequence</code> leu o voice profile, o ICP (diretor de PME 50-200 colaboradores) e propôs cadência 0/2/5/8/12 dias baseada em padrêo de open rate B2B. O <code>tool-output-verifier</code> validou que nenhum email saísse da voz padrêo.
-  </div>
-</div>
-</body>
-</html>
+<!DOCTYPE html> <html lang="pt"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Showcase — Sequência boas-vindas · Marta Sánchez</title> <style>:root{--bg:#FAFAF8;--surface:#FFFFFF;--ink:#1A202C;--body:#4A5568;--muted:#718096;--accent:#FF8C42;--accent-soft:#FFF5EB;--border:#E2E8F0}*{box-sizing:border-box}body{margin:0;padding:32px 16px 80px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}.wrap{max-width:720px;margin:0 auto}.badge{background:var(--accent-soft);color:#c2410c;border:1px solid #ffe0bf;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;display:inline-block}h1{font-size:28px;font-weight:800;margin:14px 0 6px}.lead{color:var(--body);font-size:15px;max-width:600px}.meta{margin-top:16px;display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}.meta b{color:var(--ink)}.timeline{position:relative;margin:40px 0;padding-left:0}details{background:var(--surface);border:1px solid var(--border);border-radius:10px;margin-bottom:14px;box-shadow:0 1px 0 rgba(0,0,0,.02);overflow:hidden}details[open]{box-shadow:0 2px 12px rgba(0,0,0,.06)}summary{list-style:none;cursor:pointer;padding:18px 22px;display:flex;align-items:center;gap:16px}summary::-webkit-details-marker{display:none}.day{width:44px;height:44px;background:var(--accent);color:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;flex-direction:column;line-height:1}.day small{font-size:9px;font-weight:500;opacity:.85;margin-top:2px}.summary-text{flex:1}.subject{font-weight:700;font-size:15px;color:var(--ink)}.preview-text{color:var(--muted);font-size:13px;margin-top:2px}.arrow{color:var(--muted);font-size:18px;margin-left:auto;transition:transform .2s}details[open] .arrow{transform:rotate(180deg)}.body{padding:0 22px 22px;border-top:1px solid var(--border);margin-top:0}.meta-row{padding:14px 0;display:flex;gap:24px;flex-wrap:wrap;border-bottom:1px solid var(--border);margin-bottom:18px;font-size:13px;color:var(--body)}.meta-row b{color:var(--ink)}.email{background:#fbfbf9;border-left:3px solid var(--accent);padding:18px 22px;border-radius:6px;font-size:14px;color:var(--ink);white-space:pre-wrap;line-height:1.65}.signature{margin-top:18px;font-size:13px;color:var(--muted);font-style:italic}.cta{display:inline-block;background:var(--accent);color:#fff;padding:8px 16px;border-radius:6px;font-size:13px;font-weight:600;margin-top:8px}.note{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-top:30px;font-size:13px;color:var(--body)}.note b{color:var(--ink)}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F6F1E7;--bg2:#EFE8D8;--panel:#FFFFFF;--ink:#2A2620;--ink-soft:#463F33;--muted:#736A58;--faint:#9A9182;--line:#E4DAC7;--line2:#D7CBB2;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-theme=sepia]{--bg:#ECE0C9;--bg2:#E4D6BB;--panel:#F5ECD7;--ink:#43331F;--ink-soft:#5A4A34;--muted:#7C6A50;--faint:#9C8A6C;--line:#D8C8A9;--line2:#C9B792;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito] .wrap{max-width:920px}html[data-line-width="70"],html[data-line-width=largo] .wrap{max-width:1240px}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="wrap"> <span class="badge">Showcase 02 · Sequência email</span> <h1>Sequência de boas-vindas — Marta Sánchez</h1> <p class="lead">5 emails para novos subscritores que descarregam o guia "Como identificar 3 processos automatizáveis na tua PME". Tom próximo, autoridade subtil, uma única CTA por email.</p> <div class="meta"> <span><b>Audiência:</b> Diretores de PME (50-200 colaboradores, setores tradicionais)</span> <span><b>Objetivo:</b> de descarga → chamada de diagnóstico</span> <span><b>Cadência:</b> 5 emails em 12 dias</span> </div> <div class="timeline"> <details open> <summary> <div class="day">D+0<small>HOJE</small></div> <div class="summary-text"> <div class="subject">O teu guia está dentro (e uma história rápida)</div> <div class="preview-text">Olá Javier, obrigada por descarregares o guia. Antes de o abrires, conto-te porque o escrevi…</div> </div> <span class="arrow">▾</span> </summary> <div class="body"> <div class="meta-row"> <span><b>Quando:</b> Imediato após descarga</span> <span><b>Objetivo:</b> Entrega + ligação emocional</span> <span><b>CTA:</b> Abrir o guia</span> </div> <div class="email">Olá {{nome}}, Aqui vai o teu guia: [Descarregar PDF] Antes de o abrires, conto-te porque o escrevi. No ano passado um cliente ligou-me numa terça às 7 da manhê. Pânico. A equipa dele passou a segunda até às 11 da noite a conferir guias de transporte à mão porque alguém tinha mudado o formato do Excel. Eu disse-lhe: "Isto não é um problema de IA. É que há 6 anos que fazes à mão o que um script podia fazer em 3 segundos." Essa conversa transformou-se neste guia. Se algum dos 3 processos que listo te soa à tua terça às 7 da manhê, vais saber por onde começar. Lê com calma. Em 2 dias escrevo-te com um caso concreto. Marta PS: se depois de o leres ficares com perguntas, responde a este email. Sou eu que leio, não é um bot.</div> <a class="cta">Descarregar o guia →</a> </div> </details> <details> <summary> <div class="day">D+2</div> <div class="summary-text"> <div class="subject">O caso do Javier (transporte, 80 colaboradores)</div> <div class="preview-text">Prometi-te um caso concreto. Aqui o tens — o antes/depois que fizemos…</div> </div> <span class="arrow">▾</span> </summary> <div class="body"> <div class="meta-row"> <span><b>Quando:</b> +48h</span> <span><b>Objetivo:</b> Prova social via caso real</span> <span><b>CTA:</b> Ler o caso completo</span> </div> <div class="email">Olá {{nome}}, Como te disse, hoje um caso. O Javier dirige a Logística do Norte (transporte, 80 colaboradores, Aragão). Antes de começar comigo: – Os camionistas ligavam-lhe às 11 da noite por guias mal digitalizadas – A administrativa passava 4 horas/dia a meter dados à mão – Cada incidência demorava 36 horas a fechar Depois de 6 semanas de trabalho: – O camionista fotografa a guia com o telemóvel → processada em 8 segundos – A administrativa só revê as que o sistema marca como duvidosas (12% do total) – As incidências fecham sozinhas em menos de 2 horas Custo: o que o Javier pagava em uma hora extra ao mês. Deixo-te o caso completo, com números: [Ler o caso] Se o teu negócio tem um processo parecido — guias de transporte, ordens de serviço, encomendas manuais, faturas — isto vai-te soar. Marta PS: na segunda envio-te algo diferente: 3 sinais para saberes se o TEU processo é candidato a automatizar.</div> <a class="cta">Ver o caso completo →</a> </div> </details> <details> <summary> <div class="day">D+5</div> <div class="summary-text"> <div class="subject">3 sinais de que o teu processo é automatizável</div> <div class="preview-text">O erro que vejo em 80% das PMEs: tentam automatizar o que não toca…</div> </div> <span class="arrow">▾</span> </summary> <div class="body"> <div class="meta-row"> <span><b>Quando:</b> Dia 5 (segunda)</span> <span><b>Objetivo:</b> Valor educativo + autoridade</span> <span><b>CTA:</b> Responder com o teu processo</span> </div> <div class="email">{{nome}}, O erro que vejo em 80% das PMEs quando me ligam para "implementar IA": Querem automatizar o que lhes apetece automatizar, não o que toca automatizar. Toca quando um processo cumpre os 3: 1. Repete-lo mais de 10 vezes por dia 2. Tem regras claras (se passa X, faz-se Y) 3. Quando falha, alguém perde tempo ou dorme mal Se te falta um dos três, automatizá-lo é deitar gasolina no fogo. Se cumpre, poupas horas a partir da semana 2. Tens um processo assim? Responde-me a este email com duas linhas a descrevê-lo. Digo-te se é candidato. Marta PS: não te vou vender nada nessa resposta. O prometido.</div> </div> </details> <details> <summary> <div class="day">D+8</div> <div class="summary-text"> <div class="subject">Porque a maioria dos projetos de IA fracassa</div> <div class="preview-text">E não é pela tecnologia — poupo-te 6 meses de erros alheios…</div> </div> <span class="arrow">▾</span> </summary> <div class="body"> <div class="meta-row"> <span><b>Quando:</b> Dia 8</span> <span><b>Objetivo:</b> Diferenciação face a concorrência técnica</span> <span><b>CTA:</b> Calendly chamada diagnóstico</span> </div> <div class="email">{{nome}}, Uma verdade incómoda sobre projetos de IA em PME: 70% não fracassa pela tecnologia. Fracassa porque ninguém perguntou à pessoa que ia usá-lo se o ia usar. Quando entro numa empresa, a minha primeira reunião Não é com o diretor. É com a pessoa que vai ter de abrir a app, tirar a foto, rever o dado. Se essa pessoa não percebe o que se passa ou não lhe torna a vida mais fácil, o projeto está morto antes de começar. Soa óbvio. Não é. A maioria das consultoras de IA começa por cima e aterra em agosto, quando já não há tempo de mudar. Se queres um diagnóstico grátis (30 min, falamos do processo, digo-te se vale a pena), marca aqui: [Marcar 30 min] Se ainda não te encaixa, sem problema. Sexta chega-te o último email da série. Marta</div> <a class="cta">Marcar diagnóstico (grátis) →</a> </div> </details> <details> <summary> <div class="day">D+12</div> <div class="summary-text"> <div class="subject">Última: continuamos em contacto?</div> <div class="preview-text">Se chegaste até aqui, obrigada. E duas opções para o que vem…</div> </div> <span class="arrow">▾</span> </summary> <div class="body"> <div class="meta-row"> <span><b>Quando:</b> Dia 12</span> <span><b>Objetivo:</b> Segmentação final</span> <span><b>CTA:</b> Subscrever a newsletter mensal</span> </div> <div class="email">{{nome}}, Se leste os 4 emails anteriores: obrigada. A sério. Fecho a série com duas opções: A) Se gostaste e queres continuar a ler-me: cada última sexta do mês envio-te um email com 1 caso real de automação em PME (sem promo, sem gritos). [Inscrever-me] B) Se isto não era para ti: sem problema, não te volto a escrever. Podes cancelar aqui: [Cancelar]. E se em algum momento dos próximos meses tiveres aquela reunião em que alguém diz "Isto devíamos automatizar", lembra-te de mim. Estou a uma resposta de email. Marta PS: se escolheste (A), vemo-nos na última sexta do mês. Se não, boa sorte. A sério.</div> <a class="cta">Inscrever-me na newsletter →</a> </div> </details> </div> <div class="note"> <b>Como foi gerado.</b> Brief: "sequência de boas-vindas para guia sobre automação em PMEs, registo próximo (C), uma única CTA por email". A skill <code>marketing-email-sequence</code> leu o voice profile, o ICP (diretor de PME 50-200 colaboradores) e propôs cadência 0/2/5/8/12 dias baseada em padrão de open rate B2B. O <code>tool-output-verifier</code> validou que nenhum email saísse da voz padrão. </div> </div> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

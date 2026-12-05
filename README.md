@@ -257,7 +257,7 @@ Cada vez que um membro constrói uma skill que demonstra valor em produção (va
 
 iAmasters OS é código aberto sob MIT. Contribuições bem-vindas:
 
-- Skills novas (seguindo o padrão em [`docs/skill-creation-guide.md`](docs/skill-creation-guide.md))
+- Skills novas (seguindo o padrão em [`https://linnoff88-dev.github.io/arckhe-iamasters-os/docs/`](https://linnoff88-dev.github.io/arckhe-iamasters-os/docs/))
 - Templates de cliente para novos verticais
 - Melhorias à documentação
 - Reportes de bugs em `/doctor` ou instalação
@@ -297,7 +297,7 @@ Se usares o iAmasters OS no teu trabalho, projeto ou publicação, agradecemos a
 
 ### Code ownership
 
-Este repositório segue o modelo CODEOWNERS do GitHub. Qualquer PR requer review do proprietário. Ver [`.github/CODEOWNERS`](.github/CODEOWNERS) para o detalhe.
+Este repositório segue o modelo CODEOWNERS do GitHub. Qualquer PR requer review do proprietário. Ver [`https://linnoff88-dev.github.io/arckhe-iamasters-os/`](https://linnoff88-dev.github.io/arckhe-iamasters-os/) para o detalhe.
 
 ### Marca
 

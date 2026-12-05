@@ -12,7 +12,7 @@ For the rules that govern who maintains what, see [GOVERNANCE.md](GOVERNANCE.md)
 
 ## Maintainers
 
-Maintainers have merge rights and are listed in [`.github/CODEOWNERS`](.github/CODEOWNERS).
+Maintainers have merge rights and are listed in [`https://linnoff88-dev.github.io/arckhe-iamasters-os/`](https://linnoff88-dev.github.io/arckhe-iamasters-os/).
 
 - **[@Luispitik](https://github.com/Luispitik)** — [salgadoia.com](https://salgadoia.com)
 

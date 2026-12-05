@@ -21,7 +21,7 @@ NêO se invoca quando:
 
 ## As 8 dimensões críticas que TEM de capturar
 
-Lê também [`references/dimensiones-express.md`](references/dimensiones-express.md) para o detalhe de que informaçêo concreta deve ficar em cada uma.
+Lê também [`https://linnoff88-dev.github.io/arckhe-iamasters-os/`](https://linnoff88-dev.github.io/arckhe-iamasters-os/) para o detalhe de que informaçêo concreta deve ficar em cada uma.
 
 | # | Dimensêo | Sub-fase do wizard | Ficheiro destino |
 |:--|---|---|---|

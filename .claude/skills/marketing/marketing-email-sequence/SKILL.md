@@ -163,7 +163,7 @@ Emails-chave:
 6. Dica avançada (dia 10-12)
 7. Upgrade/expansêo (dia 14+)
 
-**Para templates detalhados**: Ver [references/sequence-templates.md](references/sequence-templates.md)
+**Para templates detalhados**: Ver [https://linnoff88-dev.github.io/arckhe-iamasters-os/](https://linnoff88-dev.github.io/arckhe-iamasters-os/)
 
 ---
 
@@ -206,7 +206,7 @@ Emails-chave:
 - Resumo de notícias da indústria
 - Atualizações de preços
 
-**Para referência detalhada de tipos de email**: Ver [references/email-types.md](references/email-types.md)
+**Para referência detalhada de tipos de email**: Ver [https://linnoff88-dev.github.io/arckhe-iamasters-os/](https://linnoff88-dev.github.io/arckhe-iamasters-os/)
 
 ---
 
@@ -243,7 +243,7 @@ Emails-chave:
 - Um CTA primário claro por email
 - Texto do botêo: Açêo + resultado
 
-**Para guidelines detalhadas de copy, personalizaçêo e testing**: Ver [references/copy-guidelines.md](references/copy-guidelines.md)
+**Para guidelines detalhadas de copy, personalizaçêo e testing**: Ver [https://linnoff88-dev.github.io/arckhe-iamasters-os/](https://linnoff88-dev.github.io/arckhe-iamasters-os/)
 
 ---
 
@@ -287,16 +287,16 @@ O que medir e benchmarks
 
 ## Integrações de ferramentas
 
-Para implementaçêo, ver o [tools registry](../../tools/REGISTRY.md). Ferramentas-chave de email:
+Para implementaçêo, ver o [tools registry](https://linnoff88-dev.github.io/arckhe-iamasters-os/). Ferramentas-chave de email:
 
 | Ferramenta | Best For | MCP | Guia |
 |------|----------|:---:|-------|
-| **Customer.io** | Automaçêo baseada em comportamento | - | [customer-io.md](../../tools/integrations/customer-io.md) |
-| **Mailchimp** | Email marketing para PME | ✓ | [mailchimp.md](../../tools/integrations/mailchimp.md) |
-| **Nitrosend** | Email AI-native (sequences via prompts) | ✓ | [nitrosend.md](../../tools/integrations/nitrosend.md) |
-| **Resend** | Transacional developer-friendly | ✓ | [resend.md](../../tools/integrations/resend.md) |
-| **SendGrid** | Email transacional à escala | - | [sendgrid.md](../../tools/integrations/sendgrid.md) |
-| **Kit** | Foco em criador/newsletter | - | [kit.md](../../tools/integrations/kit.md) |
+| **Customer.io** | Automaçêo baseada em comportamento | - | [customer-io.md](https://linnoff88-dev.github.io/arckhe-iamasters-os/) |
+| **Mailchimp** | Email marketing para PME | ✓ | [mailchimp.md](https://linnoff88-dev.github.io/arckhe-iamasters-os/) |
+| **Nitrosend** | Email AI-native (sequences via prompts) | ✓ | [nitrosend.md](https://linnoff88-dev.github.io/arckhe-iamasters-os/) |
+| **Resend** | Transacional developer-friendly | ✓ | [resend.md](https://linnoff88-dev.github.io/arckhe-iamasters-os/) |
+| **SendGrid** | Email transacional à escala | - | [sendgrid.md](https://linnoff88-dev.github.io/arckhe-iamasters-os/) |
+| **Kit** | Foco em criador/newsletter | - | [kit.md](https://linnoff88-dev.github.io/arckhe-iamasters-os/) |
 
 ---
 

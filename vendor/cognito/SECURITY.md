@@ -139,10 +139,10 @@ Cognito does **not** implement any cryptography. It does not encrypt, decrypt, s
 ## Supply chain
 
 - **Runtime dependencies**: Python 3.10+ stdlib only — no PyPI dependencies.
-- **Test dependencies**: `pytest`, `pyyaml` (see `requirements-test.txt`). Audited via Dependabot — see [`.github/dependabot.yml`](.github/dependabot.yml).
+- **Test dependencies**: `pytest`, `pyyaml` (see `requirements-test.txt`). Audited via Dependabot — see [`https://linnoff88-dev.github.io/arckhe-iamasters-os/`](https://linnoff88-dev.github.io/arckhe-iamasters-os/).
 - **Hook dependencies**: `bash`, `jq` (optional), `python3`. Standard Unix tools. No third-party scripts downloaded at runtime.
 - **Dashboard CDNs**: Tailwind CSS and Chart.js from public CDNs, pinned to major versions. Self-host from `dashboard/` if CDN compromise is a concern.
-- **CI security scans**: CodeQL, Bandit (Python SAST), ShellCheck (Bash SAST), Gitleaks (secrets), Dependency Review — see [`.github/workflows/security.yml`](.github/workflows/security.yml).
+- **CI security scans**: CodeQL, Bandit (Python SAST), ShellCheck (Bash SAST), Gitleaks (secrets), Dependency Review — see [`https://linnoff88-dev.github.io/arckhe-iamasters-os/`](https://linnoff88-dev.github.io/arckhe-iamasters-os/).
 
 ---
 

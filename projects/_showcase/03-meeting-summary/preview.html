@@ -1,330 +1,73 @@
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-<link rel="icon" href="/capa/favicon.ico" type="image/x-icon">
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Showcase — Resumo reuniêo kick-off · Logística do Norte</title>
-<style>
-  :root {
-    --bg: #F7F5F0;
-    --surface: #FFFFFF;
-    --ink: #1A202C;
-    --body: #4A5568;
-    --muted: #718096;
-    --accent: #FF8C42;
-    --accent-soft: #FFF5EB;
-    --green: #1E9B50;
-    --red: #DC3545;
-    --amber: #E8842A;
-    --border: #E2E8F0;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; padding: 32px 16px 80px;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif;
-    background: var(--bg); color: var(--ink);
-    line-height: 1.55; font-size: 15px;
-  }
-  .wrap { max-width: 780px; margin: 0 auto; }
-  .badge {
-    background: var(--accent-soft); color: #C2410C;
-    border: 1px solid #FFE0BF;
-    padding: 6px 12px; border-radius: 6px;
-    font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
-    display: inline-block;
-  }
-  h1 { font-size: 30px; font-weight: 800; margin: 14px 0 6px; line-height: 1.15; }
-  .subtitle { color: var(--body); font-size: 16px; margin-bottom: 24px; }
-  .meta-bar {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 12px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px 22px;
-    margin-bottom: 28px;
-  }
-  .meta-item { font-size: 13px; }
-  .meta-item .k { color: var(--muted); text-transform: uppercase; font-size: 11px; letter-spacing: 0.06em; font-weight: 600; }
-  .meta-item .v { color: var(--ink); font-weight: 600; margin-top: 4px; }
-  section { margin-top: 36px; }
-  h2 {
-    font-size: 19px; font-weight: 700;
-    border-bottom: 2px solid var(--accent);
-    padding-bottom: 8px; display: inline-block;
-    margin-bottom: 16px;
-  }
-  .summary-box {
-    background: var(--surface);
-    border-left: 4px solid var(--accent);
-    border-radius: 10px;
-    padding: 18px 22px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-  }
-  .topics { display: grid; gap: 12px; }
-  .topic {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 16px 20px;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.03);
-  }
-  .topic-head {
-    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
-    margin-bottom: 8px;
-  }
-  .topic-num {
-    width: 26px; height: 26px;
-    background: var(--ink); color: white;
-    border-radius: 6px;
-    display: flex; align-items: center; justify-content: center;
-    font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700;
-    flex-shrink: 0;
-  }
-  .topic-title { font-weight: 700; font-size: 16px; flex: 1; min-width: 200px; }
-  .time { color: var(--muted); font-size: 12px; font-family: ui-monospace, monospace; }
-  .topic-body { font-size: 14px; color: var(--body); }
-  ul { padding-left: 20px; margin: 10px 0 0; }
-  li { margin: 6px 0; }
-  .actions-table {
-    width: 100%; border-collapse: collapse;
-    background: var(--surface);
-    border-radius: 10px; overflow: hidden;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
-    font-size: 14px;
-  }
-  .actions-table th {
-    background: #FBFAF6; padding: 12px 14px;
-    text-align: left;
-    font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em;
-    color: var(--muted); font-weight: 600;
-    border-bottom: 1px solid var(--border);
-  }
-  .actions-table td {
-    padding: 14px; border-top: 1px solid var(--border);
-    vertical-align: top;
-  }
-  .pill {
-    display: inline-block;
-    padding: 3px 10px; border-radius: 12px;
-    font-size: 11px; font-weight: 600;
-    font-family: ui-monospace, monospace;
-  }
-  .pill.high { background: #FEE2E2; color: #B91C1C; }
-  .pill.mid { background: #FEF3C7; color: #92400E; }
-  .pill.low { background: #DCFCE7; color: #166534; }
-  .risk {
-    background: #FFF8F0;
-    border: 1px solid #FFE0BF;
-    border-radius: 10px;
-    padding: 14px 18px;
-    margin: 12px 0;
-  }
-  .risk .lvl { font-weight: 700; color: #C2410C; font-size: 13px; }
-  .quote {
-    background: var(--surface);
-    border-left: 3px solid var(--muted);
-    padding: 14px 20px;
-    border-radius: 6px;
-    margin: 12px 0;
-    font-style: italic;
-    color: var(--body);
-  }
-  .quote .who { display: block; font-style: normal; color: var(--ink); font-weight: 600; font-size: 13px; margin-top: 6px; }
-  .note {
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 18px 22px;
-    margin-top: 30px;
-    font-size: 13px; color: var(--body);
-  }
-  .note b { color: var(--ink); }
-  code { background: #F1F5F9; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
-
-/* === ARCKHÉ Responsive === */
-@media (max-width: 768px) {
-    body { font-size: 15px; }
-    .wrap, .container, .maxw { padding: 0 1rem; }
-    h1 { font-size: 1.8rem; }
-    h2 { font-size: 1.4rem; }
-    h3 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .nav, .menu { flex-wrap: wrap; }
-    .btn, .cta { width: 100%; text-align: center; }
-    .hero, .banner { padding: 2rem 1rem; }
-    table { display: block; overflow-x: auto; }
-    pre { font-size: 0.8rem; overflow-x: auto; }
-    img, video { max-width: 100%; height: auto; }
-}
-@media (max-width: 480px) {
-    body { font-size: 14px; }
-    h1 { font-size: 1.5rem; }
-    h2 { font-size: 1.2rem; }
-    .grid, .cols { grid-template-columns: 1fr; }
-    .btn, .cta { padding: 0.7rem 1rem; }
-}
-@media (min-width: 1200px) {
-    .wrap, .container { max-width: 1100px; margin: 0 auto; }
-}
-/* Viewport meta (se não existir) */
-
-</style>
-</head>
-<body>
-<div class="wrap">
-  <span class="badge">Showcase 03 · Resumo reuniêo</span>
-  <h1>Kick-off — Logística do Norte SL</h1>
-  <p class="subtitle">Reuniêo de arranque do projeto de automaçêo de guias de transporte e incidências. 1h 12min. 4 participantes.</p>
-
-  <div class="meta-bar">
-    <div class="meta-item"><div class="k">Data</div><div class="v">Seg 11 Mai · 10:00</div></div>
-    <div class="meta-item"><div class="k">Duraçêo</div><div class="v">1h 12min</div></div>
-    <div class="meta-item"><div class="k">Participantes</div><div class="v">4 (LdN: 3 · Sintaxis: 1)</div></div>
-    <div class="meta-item"><div class="k">Modalidade</div><div class="v">Presencial — Saragoça</div></div>
-    <div class="meta-item"><div class="k">Next</div><div class="v">Qua 13 Mai · Field visit</div></div>
-  </div>
-
-  <section>
-    <h2>Resumo executivo (TL;DR)</h2>
-    <div class="summary-box">
-      <p>Javier (direçêo) confirma âmbito e orçamento do projeto. Foco prioritário: digitalizaçêo de guias de transporte via foto-móvel do camionista. A incidência automática fica para a segunda fase para validar o fluxo principal antes. <b>Risco-chave</b>: Pilar (administraçêo) mostra ceticismo e vai ser utilizadora principal — sem o buy-in dela o sistema nêo entra. Açêo imediata: 1h com a Pilar na visita de campo na quarta.</p>
-    </div>
-  </section>
-
-  <section>
-    <h2>Temas tratados</h2>
-    <div class="topics">
-
-      <div class="topic">
-        <div class="topic-head">
-          <div class="topic-num">01</div>
-          <div class="topic-title">Âmbito do MVP — só guias de transporte, nêo incidências</div>
-          <div class="time">[00:08 → 00:24]</div>
-        </div>
-        <div class="topic-body">
-          O Javier propôs reduzir âmbito v1 para validar antes de meter complexidade. Acordado: a app móvel faz foto → OCR → entrada no sistema. A parte de incidências automáticas (cruzamento com dados de envio, notificaçêo ao cliente) fica para v2 assim que os camionistas adotem o fluxo básico.
-          <div class="quote">"Se a Pilar tem de rever mais casos do que agora, é que fizemos mal. Quero que toque menos casos, nêo mais."
-            <span class="who">— Javier, Diretor</span>
-          </div>
-        </div>
-      </div>
-
-      <div class="topic">
-        <div class="topic-head">
-          <div class="topic-num">02</div>
-          <div class="topic-title">Buy-in da Pilar (administraçêo)</div>
-          <div class="time">[00:24 → 00:38]</div>
-        </div>
-        <div class="topic-body">
-          Pilar expressou preocupaçêo: "Já vi outros projetos assim, no fim sou eu que acabo a arranjar o que a IA faz mal". Respondi-lhe que a app NêO lhe tira o papel — só lhe tira os 88% dos casos triviais que já faz bem. Ela mantém os casos duvidosos e isso traz o critério dela.
-          <ul>
-            <li>Pilar pediu para ver o sistema em uso real antes de o aprovar</li>
-            <li>Propôs piloto com 2 camionistas (os mais colaborativos) durante 2 semanas</li>
-            <li>Quer participar no design do painel de revisêo</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="topic">
-        <div class="topic-head">
-          <div class="topic-num">03</div>
-          <div class="topic-title">Orçamento e calendário</div>
-          <div class="time">[00:38 → 00:55]</div>
-        </div>
-        <div class="topic-body">
-          Confirmado o proposto: 14.500€ + 290€/mês (modelo OCR + hosting). Calendário:
-          <ul>
-            <li><b>Sem 1-2</b>: visita de campo + design com a Pilar</li>
-            <li><b>Sem 3-4</b>: desenvolvimento MVP</li>
-            <li><b>Sem 5-6</b>: piloto com 2 camionistas</li>
-            <li><b>Sem 7-8</b>: rollout ao resto da equipa + entrega</li>
-          </ul>
-          Pagamento: 40% início, 40% piloto OK, 20% rollout completo. Contrato é o advogado dele que prepara para sexta.
-        </div>
-      </div>
-
-      <div class="topic">
-        <div class="topic-head">
-          <div class="topic-num">04</div>
-          <div class="topic-title">Integraçêo com o software atual</div>
-          <div class="time">[00:55 → 01:08]</div>
-        </div>
-        <div class="topic-body">
-          Usam ATLAS (ERP de transporte, espanhol, 2014). Marc (técnico LdN) confirmou: <b>nêo tem API moderna</b>, só importa CSV. Plano B acordado: o sistema deixa o CSV numa pasta partilhada e o ATLAS importa-o de hora a hora com a rotina atual. Nêo é elegante mas funciona e nêo parte nada do que já têm.
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <section>
-    <h2>Action items</h2>
-    <table class="actions-table">
-      <thead>
-        <tr><th>Açêo</th><th>Responsável</th><th>Data</th><th>Prioridade</th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Visita de campo + 1h com a Pilar</td>
-          <td>Marta</td>
-          <td>Qua 13 Mai</td>
-          <td><span class="pill high">P0</span></td>
-        </tr>
-        <tr>
-          <td>Identificar 2 camionistas para piloto</td>
-          <td>Javier + Marc</td>
-          <td>Sex 15 Mai</td>
-          <td><span class="pill high">P0</span></td>
-        </tr>
-        <tr>
-          <td>Rascunho de contrato</td>
-          <td>Advogado LdN</td>
-          <td>Sex 15 Mai</td>
-          <td><span class="pill high">P0</span></td>
-        </tr>
-        <tr>
-          <td>Recolher 200 guias de transporte exemplo para treinar OCR</td>
-          <td>Pilar</td>
-          <td>Seg 18 Mai</td>
-          <td><span class="pill mid">P1</span></td>
-        </tr>
-        <tr>
-          <td>Documentar formato CSV que o ATLAS espera</td>
-          <td>Marc</td>
-          <td>Qua 20 Mai</td>
-          <td><span class="pill mid">P1</span></td>
-        </tr>
-        <tr>
-          <td>Design do painel de revisêo (mock-up)</td>
-          <td>Marta + Pilar</td>
-          <td>Sex 22 Mai</td>
-          <td><span class="pill low">P2</span></td>
-        </tr>
-      </tbody>
-    </table>
-  </section>
-
-  <section>
-    <h2>Riscos detetados</h2>
-    <div class="risk">
-      <div class="lvl">⚠ Alto — Resistência da Pilar (administraçêo)</div>
-      <div>Se nêo consigo o buy-in dela na visita de quarta, o projeto entra em zona de fricçêo no mês 1. <b>Mitigaçêo</b>: 1h dedicada com ela, deixá-la co-desenhar o painel de revisêo, prometer-lhe métricas semanais de "casos que já nêo toca".</div>
-    </div>
-    <div class="risk">
-      <div class="lvl">⚠ Médio — Integraçêo com o ATLAS via CSV</div>
-      <div>Nêo é elegante. Se o ATLAS parte a rotina horária, o sistema deixa de funcionar. <b>Mitigaçêo</b>: monitorizaçêo extra da pasta partilhada nas primeiras 4 semanas + plano de contingência escrito.</div>
-    </div>
-    <div class="risk">
-      <div class="lvl">⚠ Baixo — Cobertura 4G em rotas remotas</div>
-      <div>Alguns camionistas fazem rotas rurais sem cobertura boa. Mitigaçêo: a app guarda offline e sincroniza quando volta a rede. Confirmar com o Marc que % de rotas sêo afetadas.</div>
-    </div>
-  </section>
-
-  <div class="note">
-    <b>Como foi gerado.</b> Input: transcriçêo da reuniêo (72 min, ~14.500 palavras) + screenshots do ecrê partilhado. Pipeline: <code>tool-visual-explainer</code> recebeu a transcriçêo e extraiu temas, action items com responsáveis, e riscos. Os timestamps saíram do transcript original. A estrutura segue o padrêo de "5 secções canónicas para resumo de kick-off" definido em <code>brand-context/</code>.
-  </div>
-</div>
-</body>
-</html>
+<!DOCTYPE html> <html lang="pt"> <head> <script> (function () {
+    try {
+      var html = document.documentElement;
+      var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+      var p = clone(DEF);
+      function clone(o) { var r = {}; for (var x in o) r[x] = o[x]; return r; }
+      try {
+        var raw = localStorage.getItem('arckhe.prefs');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            for (var k in DEF) if (parsed[k] != null) p[k] = parsed[k];
+          }
+        }
+      } catch (e) { p = clone(DEF); }
+      var THEMES = { 'papel': { attr: 'papel', cs: 'light' }, 'sepia': { attr: 'sepia', cs: 'light' }, 'escuro': { attr: 'escuro', cs: 'dark' }, 'dark': { attr: 'escuro', cs: 'dark' } };
+      var t = THEMES[p.theme] || THEMES['papel'];
+      html.setAttribute('data-theme', t.attr);
+      html.style.colorScheme = t.cs;
+      var font = (p.font === 'sans' || p.font === 'hyperlegible') ? p.font : 'serif';
+      html.setAttribute('data-font', font);
+      var s = html.style;
+      var scale = (+p.fontScale || 100);
+      s.setProperty('--fontscale', scale + '%');
+      html.setAttribute('data-fontscale', String(scale));
+      var lw = (+p.lineWidth || 66);
+      s.setProperty('--measure', lw + 'ch');
+      html.setAttribute('data-line-width', lw <= 62 ? 'estreito' : (lw >= 70 ? 'largo' : 'medio'));
+    } catch (err) {
+      try { document.documentElement.setAttribute('data-theme', 'papel'); document.documentElement.style.colorScheme = 'light'; } catch (e) {}
+    }
+  })(); </script> <link rel="icon" href="/capa/favicon.ico" type="image/x-icon"> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width,initial-scale=1"> <title>Showcase — Resumo reunião kick-off · Logística do Norte</title> <style>:root{--bg:#F7F5F0;--surface:#FFFFFF;--ink:#1A202C;--body:#4A5568;--muted:#718096;--accent:#FF8C42;--accent-soft:#FFF5EB;--green:#1E9B50;--red:#DC3545;--amber:#E8842A;--border:#E2E8F0}*{box-sizing:border-box}body{margin:0;padding:32px 16px 80px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;font-size:15px}.wrap{max-width:780px;margin:0 auto}.badge{background:var(--accent-soft);color:#c2410c;border:1px solid #ffe0bf;padding:6px 12px;border-radius:6px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;display:inline-block}h1{font-size:30px;font-weight:800;margin:14px 0 6px;line-height:1.15}.subtitle{color:var(--body);font-size:16px;margin-bottom:24px}.meta-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:18px 22px;margin-bottom:28px}.meta-item{font-size:13px}.meta-item .k{color:var(--muted);text-transform:uppercase;font-size:11px;letter-spacing:.06em;font-weight:600}.meta-item .v{color:var(--ink);font-weight:600;margin-top:4px}section{margin-top:36px}h2{font-size:19px;font-weight:700;border-bottom:2px solid var(--accent);padding-bottom:8px;display:inline-block;margin-bottom:16px}.summary-box{background:var(--surface);border-left:4px solid var(--accent);border-radius:10px;padding:18px 22px;box-shadow:0 1px 3px rgba(0,0,0,.04)}.topics{display:grid;gap:12px}.topic{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px 20px;box-shadow:0 1px 3px rgba(0,0,0,.03)}.topic-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}.topic-num{width:26px;height:26px;background:var(--ink);color:#fff;border-radius:6px;display:flex;align-items:center;justify-content:center;font-family:ui-monospace,monospace;font-size:12px;font-weight:700;flex-shrink:0}.topic-title{font-weight:700;font-size:16px;flex:1;min-width:200px}.time{color:var(--muted);font-size:12px;font-family:ui-monospace,monospace}.topic-body{font-size:14px;color:var(--body)}ul{padding-left:20px;margin:10px 0 0}li{margin:6px 0}.actions-table{width:100%;border-collapse:collapse;background:var(--surface);border-radius:10px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.04);font-size:14px}.actions-table th{background:#fbfaf6;padding:12px 14px;text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:600;border-bottom:1px solid var(--border)}.actions-table td{padding:14px;border-top:1px solid var(--border);vertical-align:top}.pill{display:inline-block;padding:3px 10px;border-radius:12px;font-size:11px;font-weight:600;font-family:ui-monospace,monospace}.pill.high{background:#fee2e2;color:#b91c1c}.pill.mid{background:#fef3c7;color:#92400e}.pill.low{background:#dcfce7;color:#166534}.risk{background:#fff8f0;border:1px solid #ffe0bf;border-radius:10px;padding:14px 18px;margin:12px 0}.risk .lvl{font-weight:700;color:#c2410c;font-size:13px}.quote{background:var(--surface);border-left:3px solid var(--muted);padding:14px 20px;border-radius:6px;margin:12px 0;font-style:italic;color:var(--body)}.quote .who{display:block;font-style:normal;color:var(--ink);font-weight:600;font-size:13px;margin-top:6px}.note{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:18px 22px;margin-top:30px;font-size:13px;color:var(--body)}.note b{color:var(--ink)}code{background:#f1f5f9;padding:2px 6px;border-radius:4px;font-size:13px}@media (max-width:768px){body{font-size:15px}.container,.maxw,.wrap{padding:0 1rem}h1{font-size:1.8rem}h2{font-size:1.4rem}h3{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.menu,.nav{flex-wrap:wrap}.btn,.cta{width:100%;text-align:center}.banner,.hero{padding:2rem 1rem}table{display:block;overflow-x:auto}pre{font-size:.8rem;overflow-x:auto}img,video{max-width:100%;height:auto}}@media (max-width:480px){body{font-size:14px}h1{font-size:1.5rem}h2{font-size:1.2rem}.cols,.grid{grid-template-columns:1fr}.btn,.cta{padding:.7rem 1rem}}@media (min-width:1200px){.container,.wrap{max-width:1100px;margin:0 auto}}/* arckhe-reading-controls */html[data-theme=papel]{--bg:#F6F1E7;--bg2:#EFE8D8;--panel:#FFFFFF;--ink:#2A2620;--ink-soft:#463F33;--muted:#736A58;--faint:#9A9182;--line:#E4DAC7;--line2:#D7CBB2;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-theme=sepia]{--bg:#ECE0C9;--bg2:#E4D6BB;--panel:#F5ECD7;--ink:#43331F;--ink-soft:#5A4A34;--muted:#7C6A50;--faint:#9C8A6C;--line:#D8C8A9;--line2:#C9B792;--accent:#6C67BD;--accent-ink:#FFFFFF;--warm:#AA85B1}html[data-font=sans]{--serif:var(--sans)}html[data-font=hyperlegible]{--serif:"Atkinson Hyperlegible",system-ui,sans-serif;--sans:"Atkinson Hyperlegible",system-ui,sans-serif}html[data-fontscale="112"]{zoom:1.12}html[data-fontscale="125"]{zoom:1.25}html[data-fontscale="90"]{zoom:.9}html[data-line-width="62"],html[data-line-width=estreito] .wrap{max-width:920px}html[data-line-width="70"],html[data-line-width=largo] .wrap{max-width:1240px}.rc-panel{position:fixed;left:14px;bottom:14px;z-index:9998;display:flex;flex-wrap:wrap;gap:4px;max-width:min(560px,calc(100vw - 28px));padding:6px;border-radius:12px;background:color-mix(in srgb,var(--bg,#0E0D14) 85%,transparent);border:1px solid var(--line,#2A2637);backdrop-filter:blur(8px)}.rc-group{display:flex;overflow:hidden;border:1px solid var(--line,#2A2637);border-radius:8px}.rc-btn{background:transparent;border:0;border-right:1px solid var(--line,#2A2637);color:var(--muted,#948DA6);font:600 11px/1 var(--mono,ui-monospace,monospace);letter-spacing:.04em;padding:6px 9px;cursor:pointer}.rc-group .rc-btn:last-child{border-right:0}.rc-btn:hover{color:var(--ink,#ECE6D9);background:rgba(128,128,128,.14)}.rc-btn.is-active,.rc-btn[aria-pressed=true]{background:var(--accent,#6C67BD);color:var(--accent-ink,#FFFFFF)}@media(max-width:640px){.rc-panel{left:8px;right:8px;max-width:none}}</style> </head> <body> <div class="wrap"> <span class="badge">Showcase 03 · Resumo reunião</span> <h1>Kick-off — Logística do Norte SL</h1> <p class="subtitle">Reunião de arranque do projeto de automação de guias de transporte e incidências. 1h 12min. 4 participantes.</p> <div class="meta-bar"> <div class="meta-item"><div class="k">Data</div><div class="v">Seg 11 Mai · 10:00</div></div> <div class="meta-item"><div class="k">Duração</div><div class="v">1h 12min</div></div> <div class="meta-item"><div class="k">Participantes</div><div class="v">4 (LdN: 3 · Sintaxis: 1)</div></div> <div class="meta-item"><div class="k">Modalidade</div><div class="v">Presencial — Saragoça</div></div> <div class="meta-item"><div class="k">Next</div><div class="v">Qua 13 Mai · Field visit</div></div> </div> <section> <h2>Resumo executivo (TL;DR)</h2> <div class="summary-box"> <p>Javier (direção) confirma âmbito e orçamento do projeto. Foco prioritário: digitalização de guias de transporte via foto-móvel do camionista. A incidência automática fica para a segunda fase para validar o fluxo principal antes. <b>Risco-chave</b>: Pilar (administração) mostra ceticismo e vai ser utilizadora principal — sem o buy-in dela o sistema não entra. Ação imediata: 1h com a Pilar na visita de campo na quarta.</p> </div> </section> <section> <h2>Temas tratados</h2> <div class="topics"> <div class="topic"> <div class="topic-head"> <div class="topic-num">01</div> <div class="topic-title">Âmbito do MVP — só guias de transporte, não incidências</div> <div class="time">[00:08 → 00:24]</div> </div> <div class="topic-body"> O Javier propôs reduzir âmbito v1 para validar antes de meter complexidade. Acordado: a app móvel faz foto → OCR → entrada no sistema. A parte de incidências automáticas (cruzamento com dados de envio, notificação ao cliente) fica para v2 assim que os camionistas adotem o fluxo básico. <div class="quote">"Se a Pilar tem de rever mais casos do que agora, é que fizemos mal. Quero que toque menos casos, não mais." <span class="who">— Javier, Diretor</span> </div> </div> </div> <div class="topic"> <div class="topic-head"> <div class="topic-num">02</div> <div class="topic-title">Buy-in da Pilar (administração)</div> <div class="time">[00:24 → 00:38]</div> </div> <div class="topic-body"> Pilar expressou preocupação: "Já vi outros projetos assim, no fim sou eu que acabo a arranjar o que a IA faz mal". Respondi-lhe que a app Não lhe tira o papel — só lhe tira os 88% dos casos triviais que já faz bem. Ela mantém os casos duvidosos e isso traz o critério dela. <ul> <li>Pilar pediu para ver o sistema em uso real antes de o aprovar</li> <li>Propôs piloto com 2 camionistas (os mais colaborativos) durante 2 semanas</li> <li>Quer participar no design do painel de revisão</li> </ul> </div> </div> <div class="topic"> <div class="topic-head"> <div class="topic-num">03</div> <div class="topic-title">Orçamento e calendário</div> <div class="time">[00:38 → 00:55]</div> </div> <div class="topic-body"> Confirmado o proposto: 14.500€ + 290€/mês (modelo OCR + hosting). Calendário: <ul> <li><b>Sem 1-2</b>: visita de campo + design com a Pilar</li> <li><b>Sem 3-4</b>: desenvolvimento MVP</li> <li><b>Sem 5-6</b>: piloto com 2 camionistas</li> <li><b>Sem 7-8</b>: rollout ao resto da equipa + entrega</li> </ul> Pagamento: 40% início, 40% piloto OK, 20% rollout completo. Contrato é o advogado dele que prepara para sexta. </div> </div> <div class="topic"> <div class="topic-head"> <div class="topic-num">04</div> <div class="topic-title">Integração com o software atual</div> <div class="time">[00:55 → 01:08]</div> </div> <div class="topic-body"> Usam ATLAS (ERP de transporte, espanhol, 2014). Marc (técnico LdN) confirmou: <b>não tem API moderna</b>, só importa CSV. Plano B acordado: o sistema deixa o CSV numa pasta partilhada e o ATLAS importa-o de hora a hora com a rotina atual. Não é elegante mas funciona e não parte nada do que já têm. </div> </div> </div> </section> <section> <h2>Action items</h2> <table class="actions-table"> <thead> <tr><th>Ação</th><th>Responsável</th><th>Data</th><th>Prioridade</th></tr> </thead> <tbody> <tr> <td>Visita de campo + 1h com a Pilar</td> <td>Marta</td> <td>Qua 13 Mai</td> <td><span class="pill high">P0</span></td> </tr> <tr> <td>Identificar 2 camionistas para piloto</td> <td>Javier + Marc</td> <td>Sex 15 Mai</td> <td><span class="pill high">P0</span></td> </tr> <tr> <td>Rascunho de contrato</td> <td>Advogado LdN</td> <td>Sex 15 Mai</td> <td><span class="pill high">P0</span></td> </tr> <tr> <td>Recolher 200 guias de transporte exemplo para treinar OCR</td> <td>Pilar</td> <td>Seg 18 Mai</td> <td><span class="pill mid">P1</span></td> </tr> <tr> <td>Documentar formato CSV que o ATLAS espera</td> <td>Marc</td> <td>Qua 20 Mai</td> <td><span class="pill mid">P1</span></td> </tr> <tr> <td>Design do painel de revisão (mock-up)</td> <td>Marta + Pilar</td> <td>Sex 22 Mai</td> <td><span class="pill low">P2</span></td> </tr> </tbody> </table> </section> <section> <h2>Riscos detetados</h2> <div class="risk"> <div class="lvl">⚠ Alto — Resistência da Pilar (administração)</div> <div>Se não consigo o buy-in dela na visita de quarta, o projeto entra em zona de fricção no mês 1. <b>Mitigação</b>: 1h dedicada com ela, deixá-la co-desenhar o painel de revisão, prometer-lhe métricas semanais de "casos que já não toca".</div> </div> <div class="risk"> <div class="lvl">⚠ Médio — Integração com o ATLAS via CSV</div> <div>Não é elegante. Se o ATLAS parte a rotina horária, o sistema deixa de funcionar. <b>Mitigação</b>: monitorização extra da pasta partilhada nas primeiras 4 semanas + plano de contingência escrito.</div> </div> <div class="risk"> <div class="lvl">⚠ Baixo — Cobertura 4G em rotas remotas</div> <div>Alguns camionistas fazem rotas rurais sem cobertura boa. Mitigação: a app guarda offline e sincroniza quando volta a rede. Confirmar com o Marc que % de rotas são afetadas.</div> </div> </section> <div class="note"> <b>Como foi gerado.</b> Input: transcrição da reunião (72 min, ~14.500 palavras) + screenshots do ecrê partilhado. Pipeline: <code>tool-visual-explainer</code> recebeu a transcrição e extraiu temas, action items com responsáveis, e riscos. Os timestamps saíram do transcript original. A estrutura segue o padrão de "5 secções canónicas para resumo de kick-off" definido em <code>brand-context/</code>. </div> </div> <script> (function () {
+  try {
+    var DEF = { theme: 'papel', font: 'serif', fontScale: 100, lineWidth: 66 };
+    var p = {};
+    try { var raw = localStorage.getItem('arckhe.prefs');
+      if (raw) { var j = JSON.parse(raw); if (j && typeof j === 'object') p = j; } } catch (e) {}
+    var html = document.documentElement;
+    function set(k, v) { p[k] = v; try { localStorage.setItem('arckhe.prefs', JSON.stringify(p)); } catch (e) {} apply(); }
+    function apply() {
+      var t = p.theme || DEF.theme; if (t === 'dark') t = 'escuro';
+      var f = p.font || DEF.font; var s = p.fontScale || DEF.fontScale; var w = p.lineWidth || DEF.lineWidth;
+      html.setAttribute('data-theme', t);
+      try { html.style.colorScheme = (t === 'escuro') ? 'dark' : 'light'; } catch (e) {}
+      html.setAttribute('data-font', f);
+      html.setAttribute('data-fontscale', String(s));
+      html.setAttribute('data-line-width', String(w));
+      var sel = '[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]';
+      document.querySelectorAll(sel).forEach(function (b) {
+        var key, val;
+        if (b.hasAttribute('data-arckhe-set-theme')) { key = 'theme'; val = b.getAttribute('data-arckhe-set-theme'); }
+        else if (b.hasAttribute('data-arckhe-set-font')) { key = 'font'; val = b.getAttribute('data-arckhe-set-font'); }
+        else if (b.hasAttribute('data-arckhe-set-fontscale')) { key = 'fontScale'; val = b.getAttribute('data-arckhe-set-fontscale'); }
+        else { key = 'lineWidth'; val = b.getAttribute('data-arckhe-set-linewidth'); }
+        var cur = p[key] != null ? String(p[key]) : String(DEF[key]);
+        if (key === 'theme' && cur === 'dark') cur = 'escuro';
+        var on = cur === String(val);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        b.classList.toggle('is-active', on);
+      });
+    }
+    document.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-arckhe-set-theme],[data-arckhe-set-font],[data-arckhe-set-fontscale],[data-arckhe-set-linewidth]');
+      if (!b) return;
+      if (b.hasAttribute('data-arckhe-set-theme')) set('theme', b.getAttribute('data-arckhe-set-theme'));
+      else if (b.hasAttribute('data-arckhe-set-font')) set('font', b.getAttribute('data-arckhe-set-font'));
+      else if (b.hasAttribute('data-arckhe-set-fontscale')) set('fontScale', +b.getAttribute('data-arckhe-set-fontscale'));
+      else set('lineWidth', +b.getAttribute('data-arckhe-set-linewidth'));
+    });
+    apply();
+  } catch (err) {}
+})(); </script>
+</body> </html> 

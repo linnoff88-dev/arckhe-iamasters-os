@@ -25,7 +25,7 @@ A diferença em relaçêo ao wizard inicial: aqui aprofundas em áreas que reque
 
 ## As 22-25 dimensões a cobrir
 
-Lê [`references/dimensiones-deep.md`](references/dimensiones-deep.md) para o detalhe completo de cada uma com que informaçêo deve ficar capturada.
+Lê [`https://linnoff88-dev.github.io/arckhe-iamasters-os/`](https://linnoff88-dev.github.io/arckhe-iamasters-os/) para o detalhe completo de cada uma com que informaçêo deve ficar capturada.
 
 | # | Dimensêo | Bloco | Ficheiro destino |
 |:--|---|---|---|
@@ -61,7 +61,7 @@ Lê [`references/dimensiones-deep.md`](references/dimensiones-deep.md) para o de
 
 ## Regras de aprofundamento (mesmas que o wizard)
 
-Lê [`references/tecnicas-conversacionales.md`](references/tecnicas-conversacionales.md) para o repertório completo.
+Lê [`https://linnoff88-dev.github.io/arckhe-iamasters-os/`](https://linnoff88-dev.github.io/arckhe-iamasters-os/) para o repertório completo.
 
 Resumo:
 - Resposta curta/abstrata → 1 follow-up com técnica (exemplo concreto, 5 whys leve, inversêo, espelho, ancoragem temporal).
@@ -71,7 +71,7 @@ Resumo:
 
 ## Anti-formulário (proibido)
 
-As mesmas regras que o wizard inicial. Lê [`references/tecnicas-conversacionales.md`](references/tecnicas-conversacionales.md) secçêo "O que NêO é técnica conversacional".
+As mesmas regras que o wizard inicial. Lê [`https://linnoff88-dev.github.io/arckhe-iamasters-os/`](https://linnoff88-dev.github.io/arckhe-iamasters-os/) secçêo "O que NêO é técnica conversacional".
 
 Especialmente importante no deep-dive (porque há dimensões emocionais):
 - ❌ "Que interessante", "boa resposta" → soa a coach mau.
@@ -173,7 +173,7 @@ Se disser "para" → guarda progresso, fecha com abertura retomável.
 
 Só quando termina (ou quando para a meio), escreve os ficheiros sectorizados.
 
-**Importante**: o deep-dive **completa** os ficheiros sectorizados existentes, **nêo os substitui**. Lê o ficheiro atual, adiciona as secções novas conforme `references/dimensiones-deep.md`, preserva o que o wizard inicial deixou.
+**Importante**: o deep-dive **completa** os ficheiros sectorizados existentes, **nêo os substitui**. Lê o ficheiro atual, adiciona as secções novas conforme `https://linnoff88-dev.github.io/arckhe-iamasters-os/`, preserva o que o wizard inicial deixou.
 
 Ficheiros afetados:
 - `context/me.md` — secções de horário, interrupções, contexto vital, motivadores, drenadores
